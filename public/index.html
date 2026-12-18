@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LaTeXGPT</title>
+  <link rel="icon" href="/icons/sigma.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <button id="brand" aria-label="LaTeXGPT, pagina iniziale">
+      <i data-icon="sigma"></i>LaTeXGPT
+    </button>
+    <button id="archive" aria-label="Archivio chat">
+      <i data-icon="history"></i><span>Archivio</span>
+    </button>
+    <input hidden id="name" aria-label="Nome del documento" maxlength="80" />
+    <div id="exports" hidden>
+      <button id="tex">.tex</button
+      ><button class="primary" id="pdf">
+        <i data-icon="download"></i> PDF
+      </button>
+    </div>
+    <button id="account"><span></span><b>Verifica accesso…</b></button>
+  </header>
+  <main id="home">
+    <div class="intro">
+      <h1>Da dove vuoi iniziare?</h1>
+      <p>
+        Scrivi e modifica documenti LaTeX con ChatGPT e guarda il PDF in tempo
+        reale.
+      </p>
+      <div class="choices">
+        <button id="create">
+          <span class="art" aria-hidden="true"
+            ><span class="sheet new"
+              ><em>T<span class="cursor"></span></em><s></s><s></s><s></s></span
+            ><i data-icon="plus"></i
+          ></span>
+          <strong>Nuovo documento <i data-icon="arrow-up-right"></i></strong>
+          <span>Inizia da una pagina vuota</span>
+        </button>
+        <button id="upload">
+          <span class="art" aria-hidden="true"
+            ><span class="sheet old"
+              ><em>ƒ(x)</em><s></s><s></s><s></s><small>PDF</small></span
+            ><i data-icon="arrow-up"></i
+          ></span>
+          <strong>Importa PDF <i data-icon="arrow-up-right"></i></strong>
+          <span>Trascina un PDF o scegli un file</span>
+        </button>
+      </div>
+      <input type="file" accept="application/pdf,.pdf" id="file" hidden />
+      <button hidden id="resume">
+        <i data-icon="history"></i> Riprendi <b></b>
+      </button>
+      <div class="model">
+        <i data-icon="sparkles"></i> Terra 6.1 <span>·</span> Medium
+      </div>
+    </div>
+  </main>
+  <main id="workspace" hidden>
+    <nav>
+      <button id="codeTab" aria-pressed="true">Chat</button
+      ><button id="viewTab" aria-pressed="false">Documento</button>
+    </nav>
+    <section id="editor">
+      <div class="bar">
+        <h2><i data-icon="messages-square"></i> Chat</h2>
+        <button id="new"><i data-icon="plus"></i> Nuova</button>
+      </div>
+      <div id="thread" role="log" aria-label="Conversazione"></div>
+      <div id="working" role="status" hidden></div>
+    </section>
+    <section id="preview">
+      <div class="bar">
+        <div class="modes">
+          <button id="showPDF" aria-pressed="true">PDF</button>
+          <button id="showCode" aria-pressed="false">LaTeX</button>
+          <button id="original" aria-pressed="false">Originale</button>
+          <button id="convert">Copia LaTeX</button>
+        </div>
+        <span id="state" role="status"></span>
+        <button
+          id="undo"
+          disabled
+          aria-label="Annulla modifica"
+          title="Annulla modifica"
+        >
+          <i data-icon="undo-2"></i>
+        </button>
+      </div>
+      <div id="pages"></div>
+      <textarea
+        hidden
+        id="source"
+        aria-label="Codice LaTeX"
+        spellcheck="false"
+        autocorrect="off"
+        autocapitalize="off"
+      ></textarea>
+    </section>
+    <form>
+      <textarea
+        id="request"
+        rows="2"
+        placeholder="Chiedi a ChatGPT di scrivere o modificare il documento…"
+        aria-label="Istruzioni per ChatGPT"
+      ></textarea>
+      <div>
+        <span class="model"
+          ><i data-icon="sparkles"></i> Terra 6.1 · Medium</span
+        ><button aria-label="Invia a ChatGPT" id="send" class="primary">
+          <i data-icon="arrow-up"></i>
+        </button>
+      </div>
+    </form>
+  </main>
+  <div id="message" hidden role="alert"></div>
+  <dialog id="question" aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <p id="details"></p>
+    <div>
+      <button id="cancel">Chiudi</button
+      ><button id="confirm" class="primary"></button>
+    </div>
+  </dialog>
+  <dialog id="library" aria-labelledby="archiveHeading">
+    <div>
+      <h2 id="archiveHeading">Archivio chat</h2>
+      <button id="close" aria-label="Chiudi archivio">
+        <i data-icon="x"></i>
+      </button>
+    </div>
+    <input
+      id="filter"
+      type="search"
+      placeholder="Cerca nelle chat"
+      aria-label="Cerca nelle chat"
+    />
+    <div id="records"></div>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</html>
